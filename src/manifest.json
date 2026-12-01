@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Чистый интернет",
+  "description": "Блокирует рекламу и отвлекающие элементы. Глобальный и посайтовый режимы.",
+  "version": "0.1.0",
+  "permissions": ["declarativeNetRequest", "storage", "alarms", "activeTab", "contextMenus"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "easylist",
+        "enabled": false,
+        "path": "rules/easylist.json"
+      },
+      {
+        "id": "adguard-russian",
+        "enabled": false,
+        "path": "rules/adguard-russian.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Чистый интернет"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["picker/selectors.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
